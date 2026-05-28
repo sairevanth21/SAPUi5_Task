@@ -1,0 +1,56 @@
+{
+  "Date": "2026-01-02",
+  "Plant": "1000",
+  "FinalYear": "2025-2026",
+  "GatePassNo": "GP-000123",
+
+  "PlantDoc": "PL-DOC-789",
+  "GatePassReqNo": "GPR-456",
+
+  "Supplier": "SUP-10045",
+  "VendorName": "ABC Suppliers Pvt Ltd",
+  "MaterialCategory": "RAW",
+  "PostalCode": "560001",
+  "ChallanDate": "2026-01-01",
+  "GateEntryNo": "GE-9876",
+  "PurchasingDoc": "4500001234",
+
+  "DriverName": "Ramesh Kumar",
+  "DriversLicense": "DL-09-2024-778899",
+  "VehicleNo": "KA01AB1234",
+  "HelperName": "Suresh",
+
+  "POItems": [
+    {
+      "Status": "Open",
+      "Item": "10",
+      "WBSElement": "PRJ-001",
+      "Material": "MAT-1001",
+      "MaterialDesc": "Coal Grade A",
+      "UOM": "KG",
+      "POQty": 5000,
+      "ReceivedQty": 2000
+    },
+    {
+      "Status": "Partial",
+      "Item": "20",
+      "WBSElement": "PRJ-002",
+      "Material": "MAT-1002",
+      "MaterialDesc": "Fly Ash",
+      "UOM": "KG",
+      "POQty": 3000,
+      "ReceivedQty": 1500
+    },
+    {
+      "Status": "Closed",
+      "Item": "30",
+      "WBSElement": "PRJ-003",
+      "Material": "MAT-1003",
+      "MaterialDesc": "Cement",
+      "UOM": "BAG",
+      "POQty": 100,
+      "ReceivedQty": 100
+    }
+  ]
+}
+

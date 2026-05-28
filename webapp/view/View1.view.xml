@@ -1,0 +1,248 @@
+<mvc:View
+    controllerName="anteric.proj.projectodata.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:uxap="sap.uxap">
+
+    <uxap:ObjectPageLayout
+        id="objGatePass"
+        >
+
+        <!-- ================= HEADER ================= -->
+        <uxap:headerTitle>
+            <uxap:ObjectPageHeader
+                objectTitle="Gate Pass"
+                objectSubtitle="{GatePassNo}"/>
+        </uxap:headerTitle>
+
+        <!-- ================= SECTIONS ================= -->
+        <uxap:sections>
+
+            <!-- ================= IN GATE PASS ================= -->
+            <uxap:ObjectPageSection title="In Gate Pass">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection>
+                        <uxap:blocks>
+
+                            <f:SimpleForm
+                                layout="ResponsiveGridLayout"
+                                columnsXL="2"
+                                columnsL="2"
+                                columnsM="1">
+
+                                <Label text="Date"/>
+                                <DatePicker value="{Date}"/>
+
+                                <Label text="Plant"/>
+                                <Input value="{Plant}"/>
+
+                                <Label text="Final Year"/>
+                                <Input value="{FinalYear}"/>
+
+                                <Label text="Gate Pass No"/>
+                                <Input value="{GatePassNo}"/>
+
+                                <Label text="Gate Pass No1"/>
+                                <Input value="{GatePassNo1}"/>
+
+                                <Label text="Gate Pass No2"/>
+                                <Input value="{GatePassNo2}"/>
+
+                            </f:SimpleForm>
+
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+            <!-- ================= MATERIAL TYPE ================= -->
+            <uxap:ObjectPageSection title="Material Type">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection>
+                        <uxap:blocks>
+
+                            <HBox width="100%" class="sapUiSmallMarginBottom">
+
+                                <VBox width="50%">
+                            <RadioButtonGroup
+    columns="1"
+    selectedIndex="{form>/MaterialTypeIndex}"
+    select="onMaterialSelect"
+    buttons="{form>/MaterialTypes}">
+
+    <buttons>
+        <RadioButton text="{form>text}"/>
+    </buttons>
+
+</RadioButtonGroup>
+
+
+<f:SimpleForm
+    layout="ResponsiveGridLayout"
+    editable="false"
+    class="sapUiSmallMarginTop">
+
+    <Label text="Weight"/>
+    <Text text="{form>/SelectedMaterial/Weight}"/>
+
+    <Label text="PO Number"/>
+    <Text text="{form>/SelectedMaterial/PONumber}"/>
+
+    <Label text="Quantity"/>
+    <Text text="{form>/SelectedMaterial/Quantity}"/>
+
+    <Label text="Price"/>
+    <Text text="{form>/SelectedMaterial/Price}"/>
+
+</f:SimpleForm>
+
+                                    <HBox >
+                                    <Button text="Create" press="onSubmit" type="Emphasized"/>
+                                <Button text="Display" type="Emphasized" class="sapUiSmallMarginBegin"/>
+                                </HBox>
+                                </VBox>
+
+                                <VBox width="50%">
+                                    <Label text="Plant Doc"/>
+                                    <Input value="{PlantDoc}"/>
+
+                                    <Label text="Gate Pass Req No"/>
+                                    <Input value="{GatePassReqNo}"/>
+                                </VBox>
+
+                            </HBox>
+                           
+                        
+
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+         
+
+            <!-- ================= GATE PASS DETAILS ================= -->
+            <uxap:ObjectPageSection title="Gate Pass Details">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection>
+                        <uxap:blocks>
+
+                            <f:SimpleForm
+                                layout="ResponsiveGridLayout"
+                                columnsXL="2"
+                                columnsL="2"
+                                columnsM="1">
+
+                                <Label text="Supplier"/>
+                                <Input value="{Supplier}" editable="false"/>
+
+                                <Label text="Material Category"/>
+                                <Input value="{MaterialCategory}" />
+
+                                <Label text="Postal Code"/>
+                                <Input value="{PostalCode}"/>
+
+                                <Label text="Vendor Name"/>
+                                <Input value="{VendorName}" editable="false"/>
+
+                                <Label text="Challan Date"/>
+                                <DatePicker value="{ChallanDate}"/>
+
+                                <Label text="Gate Entry No"/>
+                                <Input value="{GateEntryNo}"/>
+
+                                <Label text="Purchasing Doc"/>
+                                <Input value="{PurchasingDoc}" editable="false"/>
+
+                            </f:SimpleForm>
+
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+            <!-- ================= PO ITEMS TABLE ================= -->
+            <uxap:ObjectPageSection title="PO Items">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection>
+                        <uxap:blocks>
+
+                            <Table
+                                id="poTable"
+                                items="{/POItems}"
+                                inset="false"
+                                growing="true"
+                                showSeparators="All">
+
+                                <columns>
+                                    <Column><Text text="Status"/></Column>
+                                    <Column><Text text="Item"/></Column>
+                                    <Column><Text text="WBS Element"/></Column>
+                                    <Column><Text text="Material"/></Column>
+                                    <Column><Text text="Description"/></Column>
+                                    <Column><Text text="UoM"/></Column>
+                                    <Column hAlign="End"><Text text="PO Qty"/></Column>
+                                    <Column hAlign="End"><Text text="Received Qty"/></Column>
+                                </columns>
+
+                                <items>
+                                    <ColumnListItem>
+                                        <cells>
+                                            <Text text="{Status}"/>
+                                            <Text text="{Item}"/>
+                                            <Text text="{WBSElement}"/>
+                                            <Text text="{Material}"/>
+                                            <Text text="{MaterialDesc}"/>
+                                            <Text text="{UOM}"/>
+                                            <Text text="{POQty}"/>
+                                            <Text text="{ReceivedQty}"/>
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+
+                            </Table>
+
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+            <!-- ================= ADDITIONAL DETAILS ================= -->
+            <uxap:ObjectPageSection title="Additional Details">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection>
+                        <uxap:blocks>
+                             <VBox >
+                            <f:SimpleForm
+                                layout="ResponsiveGridLayout"
+                                columnsXL="2"
+                                columnsL="2"
+                                columnsM="1">
+
+                                <Label text="Driver Name"/>
+                                <Input value="{DriverName}"/>
+
+                                <Label text="Driver License"/>
+                                <Input value="{DriversLicense}"/>
+
+                                <Label text="Vehicle No"/>
+                                <Input value="{VehicleNo}"/>
+
+                                <Label text="Helper Name"/>
+                                <Input value="{HelperName}"/>
+                                <Label ></Label>
+                                <Button  width="30%" text="Submit" press="onSubmit" type="Emphasized"/>
+
+                            </f:SimpleForm>
+                            </VBox>
+
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+        </uxap:sections>
+    </uxap:ObjectPageLayout>
+
+</mvc:View>
